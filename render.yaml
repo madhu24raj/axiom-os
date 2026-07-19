@@ -1,0 +1,19 @@
+# Render Blueprint -- lets Render auto-configure the backend service when you
+# click "New +" -> "Blueprint" and select this repo.
+services:
+  - type: web
+    name: axiom-os-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    plan: free
+    envVars:
+      - key: GITHUB_TOKEN
+        sync: false
+      - key: TAVILY_API_KEY
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.12.0
